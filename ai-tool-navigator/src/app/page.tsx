@@ -1,15 +1,24 @@
 "use client";
 
+import { useEffect } from "react";
 import { Header } from "@/components/header";
 import { Sidebar } from "@/components/sidebar";
 import { ToolCard } from "@/components/tool-card";
-import { aiTools } from "@/data/tools";
 import { useToolStore } from "@/store/tool-store";
 
 export default function Home() {
-  const { selectedCategory, searchQuery } = useToolStore();
+  const {
+    tools,
+    fetchTools,
+    selectedCategory,
+    searchQuery
+  } = useToolStore();
 
-  const filteredTools = aiTools
+  useEffect(() => {
+    fetchTools();
+  }, [fetchTools]);
+
+  const filteredTools = tools
     .filter((tool) =>
       selectedCategory ? tool.category === selectedCategory : true
     )
@@ -27,7 +36,7 @@ export default function Home() {
           <main className="flex-1 py-6">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {filteredTools.map((tool) => (
-                <ToolCard key={tool.name} tool={tool} />
+                <ToolCard key={tool.id} tool={tool} />
               ))}
             </div>
           </main>
